@@ -11,8 +11,14 @@
 		"source.fixAll.eslint": true,
   },
   "cSpell.words": [
-    "HELIUS",
-    "lamports",
-    "solana"
+    "deez",
+    "MATR",
+    "mucs",
+    "solana",
+    "sveltejs",
+    "sveltekit",
+    "TOTP",
+    "uuidv"
   ],
+  "dotenv.enableAutocloaking": false,
 }
