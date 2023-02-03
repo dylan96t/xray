@@ -7,7 +7,11 @@ export async function GET({ params }: RequestEvent) {
     const response = await fetch(`https://api.helius.xyz/v0/transactions/?api-key=${HELIUS_KEY}`, {
         method  : "POST",
         headers : {},
-        body    : `{ transactions : [ "${params.address}" ] }`,
+        body    : `{
+            transactions : [
+                "${params.address}"
+            ]
+        }`,
     });
 
     const data  = await response.json();
