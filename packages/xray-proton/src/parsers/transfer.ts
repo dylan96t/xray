@@ -18,29 +18,26 @@ export const parseTransfer = (
         timestamp,
         tokenTransfers = [],
         nativeTransfers = [],
+        type,
+        source,
     } = transaction;
 
-    const type = "TRANSFER";
-    let source = "SYSTEM_PROGRAM" as Source;
+    const fee = transaction.fee / LAMPORTS_PER_SOL;
 
     if (tokenTransfers === null || nativeTransfers === null) {
         return {
             actions: [],
-            fee: 0,
+            fee,
             primaryUser: "",
-            signature: "",
+            signature,
             source,
-            timestamp: 0,
+            timestamp,
             type,
         };
     }
 
     const primaryUser = tokenTransfers[0]?.fromUserAccount || "";
-    const fee = transaction.fee / LAMPORTS_PER_SOL;
-
-    source = transaction.source;
-
-    let actions: ProtonTransactionAction[] = [];
+    const actions: ProtonTransactionAction[] = [];
 
     for (let i = 0; i < tokenTransfers.length; i++) {
         const tx = tokenTransfers[i] as TempTokenTransfer;
